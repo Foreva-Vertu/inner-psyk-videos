@@ -8,7 +8,7 @@ from specs_w2 import V as SPECS
 
 n = sys.argv[1]; spec = dict(SPECS[n]); STILLS = '--stills' in sys.argv
 VD = os.environ.get('VD', '/home/claude/w2/voice'); WD = f'/home/claude/w2/work/{n}'; os.makedirs(WD, exist_ok=True)
-SR = 44100; GAP_PART, GAP_LINE = 0.18, 0.28
+SR = 44100; GAP_PART, GAP_LINE = 0.18, float(os.environ.get('GAP_LINE', '0.28'))
 
 def load(p, tempo=1.1):
     a = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-af', f'atempo={tempo}', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'],
@@ -77,7 +77,7 @@ Vd = E.Video(spec, timing=f'{WD}/timing.json')
 def rd(p):
     w = wave.open(p); return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32)
 a = rd(f'{WD}/tight_c.wav'); s_ = rd(f'{WD}/send_c.wav'); sd = len(s_) / SR
-Vd.SC[-1] = Vd.SC[-2] + max(2.8, 0.45 + sd + 1.4)
+Vd.SC[-1] = Vd.SC[-2] + max(2.8, 0.45 + sd + float(os.environ.get('END_TAIL', '1.4')))
 at = int((Vd.SC[-2] + 0.45 - E.OFF) * SR)
 s_ = s_ * (np.abs(a).max() / max(1, np.abs(s_).max()))
 mix = np.zeros(max(len(a), at + len(s_)), np.float32); mix[:len(a)] = a; mix[at:at + len(s_)] += s_
