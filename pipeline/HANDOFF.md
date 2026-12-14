@@ -1,6 +1,6 @@
 # inner.psyk reel pipeline — handoff (Dec 14, 2026)
 
-Faceless psychology reels for **@inner.psyk** (Instagram + TikTok). Dark stage, glowing stick figures, one accent color per topic, word-by-word captions, counters, pill labels, AI voice. 1080x1920, 30 fps.
+Faceless psychology reels for **@inner.psyk** (Instagram + TikTok). Dark stage, glowing stick figures, one accent color per topic, word-by-word captions, counters, pill labels, AI voice. 1080x1920, **60 fps** (set FPS=30 env var to go back; rendering takes about twice as long at 60).
 
 ## Restore in a fresh session
 ```

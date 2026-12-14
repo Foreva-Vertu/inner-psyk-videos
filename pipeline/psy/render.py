@@ -2,7 +2,8 @@ import sys, math, subprocess, os
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
-W, H, FPS = 1080, 1920, 30
+import os as _os
+W, H, FPS = 1080, 1920, int(_os.environ.get("FPS", "60"))
 FONT_NUM = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
 FONT_LBL = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
 FONT_CAP = "/usr/share/fonts/opentype/inter/Inter-Medium.otf"

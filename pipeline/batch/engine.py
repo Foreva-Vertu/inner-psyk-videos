@@ -1188,7 +1188,7 @@ def render_segments(V, idxs, outdir):
         f0, f1 = int(round(a * FPS)), int(round(b * FPS))
         tmp = os.path.join(outdir, f"seg{idx:02d}.tmp.mp4")
         cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-               "-vf", "unsharp=5:5:0.45:5:5:0", "-c:v", "libx264", "-crf", "11", "-preset", "medium", "-tune", "animation", "-profile:v", "high", "-g", "60", "-pix_fmt", "yuv420p", "-r", str(FPS), tmp]
+               "-vf", "unsharp=5:5:0.45:5:5:0", "-c:v", "libx264", "-crf", "11", "-preset", "medium", "-tune", "animation", "-profile:v", "high", "-g", str(FPS * 2), "-pix_fmt", "yuv420p", "-r", str(FPS), tmp]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         for k in range(f0, f1): p.stdin.write(frame(V, k / FPS).tobytes())
         p.stdin.close()
