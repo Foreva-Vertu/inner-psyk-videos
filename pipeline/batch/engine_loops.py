@@ -1169,6 +1169,10 @@ def frame(V, t):
         text_c(fr, endt, FONT_NUM, size, 540, 930, 240, o)
         text_c(fr, HANDLE, FONT_LBL, 46, 540, 1040, 225, sramp(t, SC[-2] + 0.6, SC[-2] + 1.1))
         text_c(fr, "FOLLOW FOR MORE", FONT_LBL, 22, 540, 1100, 120, sramp(t, SC[-2] + 0.9, SC[-2] + 1.4), spacing=7)
+        if V.spec.get('comment'):
+            oc = sramp(t, SC[-2] + 1.2, SC[-2] + 1.7)
+            text_c(fr, 'COMMENT "ME"', FONT_NUM, 72, 540, 1250, 240, oc)
+            text_c(fr, "IF THIS IS YOU", FONT_LBL, 28, 540, 1320, 200, oc, spacing=6)
         snd = V.spec.get('send')
         if snd:
             o3 = sramp(t, SC[-2] + 0.3, SC[-2] + 0.8)
